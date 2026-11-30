@@ -36,7 +36,7 @@ function Login() {
 
     <h1 className="text-3xl font-bold text-indigo-600 text-center mb-6">SplitSync</h1>
     <h2 className="text-2xl font-semibold text-slate-800 text-center mb-2">Welcome Back!</h2>
-    <p className="text-slate-500 text-sm text-center mb-8">Login to manage your shared expenses</p>
+    <p className="text-slate-500 text-sm text-center mb-8">Login to manage your shared expenses.</p>
     
        <label className="block text-sm font-medium text-slate-700 mb-2">
           Email</label>
