@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useNavigate, Link } from 'react-router-dom';
+import API from '../components/api';
 
 function Login() {
   const location = useLocation();
@@ -16,10 +17,9 @@ function Login() {
       [e.target.name]:e.target.value
     })
   }
-  const formsubmit = (e) => {
-    const registerdata = location.state
-    e.preventDefault();
-    console.log("Login data", logindata)
+  const formsubmit = async (e) => {
+    // const registerdata = location.state
+    /* console.log("Login data", logindata)
     console.log("Register data", registerdata)
     if(logindata.email===registerdata.email && logindata.password===registerdata.password){
       console.log("if success")
@@ -29,6 +29,17 @@ function Login() {
     }else{
       console.log("Inavalid crendentials")
     }
+      */
+     e.preventDefault();
+     try{
+      const response = await API.post("/api/users/login", logindata)
+      if(response.data.success === true){
+        alert("Login successful")
+        navigate("/dashboard", {state: response.data.message})
+      }
+     }catch(error){
+      console.log(error)
+     }
   }
   return ( 
     <div className="min-h-screen bg-slate-50 flex justify-center items-center p-6">
