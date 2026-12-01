@@ -1,4 +1,5 @@
 const User = require("../models/user")
+const bcrpyt = require("bcrypt")
 
 const loginUser = async(req,res)=>{
     try{
@@ -11,12 +12,14 @@ const loginUser = async(req,res)=>{
             })
         }
 
+        const validpassword = await bcrpyt.compare(password, user.password)
         
-        if(!password){
+        if(!validpassword){
             return res.status(400).json({
                 success:false,
                 message:"Password Incorrect"
             })
+            
         }
 
         res.status(200).json({
@@ -38,13 +41,14 @@ const registerUser = async(req, res) =>{
     try{
         const { name, email, password} = req.body
 
-        if(!name || !email || !password ){
+        /* if(!name || !email || !password ){
             return res.status(400).json({
                 success:false,
                 message:"Every feild required"
             })
         }
-        const existinguser=await User.findOne({email})
+         */
+        const existinguser = await User.findOne({email})
         if(existinguser){
             return res.status(409).json({
                 success:false,
@@ -52,10 +56,12 @@ const registerUser = async(req, res) =>{
             })
         }
 
+        const hashedpassword = await bcrpyt.hash(password,10)
+
         const data = new User({
             name,
             email,
-            password
+            password: hashedpassword
         })
 
         await data.save()
@@ -66,6 +72,20 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+
+        if (error.message === validationError){
+            res.status(409).json({
+                success: false,
+                message: error.message
+            })
+        }
+        if(error.code == 11000){
+            res.status(409).json({
+                success: false,
+                message: "Email already exists"
+            })
+        }
+
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
