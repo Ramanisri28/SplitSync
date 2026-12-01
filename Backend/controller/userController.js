@@ -11,6 +11,7 @@ const loginUser = async(req,res)=>{
             })
         }
 
+        
         if(!password){
             return res.status(400).json({
                 success:false,
