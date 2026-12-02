@@ -10,6 +10,11 @@ import AddExpense from './pages/AddExpense'
 import Expenses from './pages/Expenses'
 import Balances from './pages/Balances'
 import Settlements from './pages/Settlements'
+import Admin from './pages/Admin/adminlayout'
+import Adashboard from './pages/Admin/dashboard'
+import AUserDetails from './pages/Admin/userDetails'
+import ASettings from './pages/Admin/settings'
+
 
 
 function App() {
@@ -25,6 +30,12 @@ function App() {
       <Route path="/expenses" element={<Expenses />} />
       <Route path="/balances" element={<Balances />} />
       <Route path="/settlements" element={<Settlements />} />
+      <Route path="/admin" element={<Admin/>}>
+          <Route path="dashboard" element={<Adashboard/>}/>
+          <Route path="userdetails" element={<AUserDetails/>}/>
+          <Route path="settings" element={<ASettings/>}/>
+
+      </Route>
     </Routes>
     </BrowserRouter>
   )
