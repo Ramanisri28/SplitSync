@@ -1,6 +1,6 @@
 function Groups() {
   return (
-    <div>My Groups</div>
+    <div>My Groups </div>
   )
 }
 export default Groups
