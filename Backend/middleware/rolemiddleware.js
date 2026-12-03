@@ -6,7 +6,7 @@ const authorizedrole=(...allowedRoles)=>{
                 message:"Authentication required"
             })
         }
-        if(req.user.role!=="admin"){
+        if(!allowedRoles.includes(req.user.role)){
             return res.status(403).json({
                 success:false,
                 message:"you don't have permission to access this resource"

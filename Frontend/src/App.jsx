@@ -14,6 +14,7 @@ import Admin from './pages/Admin/adminlayout'
 import Adashboard from './pages/Admin/dashboard'
 import AUserDetails from './pages/Admin/userDetails'
 import ASettings from './pages/Admin/settings'
+import Profile from './pages/Profile'
 
 
 
@@ -36,6 +37,7 @@ function App() {
           <Route path="settings" element={<ASettings/>}/>
 
       </Route>
+      <Route path="/profile" element={<Profile/>}/>
     </Routes>
     </BrowserRouter>
   )
