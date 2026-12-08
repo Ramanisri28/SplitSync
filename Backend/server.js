@@ -13,7 +13,9 @@ const limiter = require("./middleware/ratelimitmiddleware")
 
 const app = express()
 
-const allowedorigins = ["http://localhost:5173"]
+const allowedorigins = ["http://localhost:5173",
+    "split-sync-delta.vercel.app"
+]
 
 const corsOptions = {
     origin: function(origin, callback){
