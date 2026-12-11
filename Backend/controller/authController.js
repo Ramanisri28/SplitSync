@@ -28,8 +28,7 @@ const registerUser = async(req, res) =>{
         const data = new User({
             name,
             email,
-            password: hashedpassword,
-            age
+            password: hashedpassword
         })
 
         await data.save()
@@ -41,7 +40,7 @@ const registerUser = async(req, res) =>{
 
     }catch(error){
 
-        if(error.message === "validationError"){
+        if(error.message === "ValidationError"){
             res.status(409).json({
             success: false,
             message: error.message
@@ -98,8 +97,7 @@ const loginUser = async(req,res)=>{
             user:{
                 id:user._id,
                 name:user.name,
-                email:user.email,
-                age:user.age
+                email:user.email
             }
 
         })

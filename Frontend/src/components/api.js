@@ -1,6 +1,6 @@
 import axios from "axios"
 
 const API = axios.create({
-    baseURL: "https://split-sync-or1w.vercel.app"
+    baseURL: "http://localhost:5001"
 })
 export default API

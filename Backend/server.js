@@ -12,6 +12,8 @@ connectDB()
 
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoutes")
+const groupRoutes = require("./routes/groupRoutes");
+
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 
@@ -34,7 +36,7 @@ const corsOptions = {
     },
     
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-    allowedHeader: ["Content-type", "Authorizatiom"]
+    allowedHeaders: ["Content-type", "Authorization"]
     
 }
 
@@ -48,6 +50,8 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/users", userRoutes)
 app.use("/api/auth", authRoutes)
+app.use("/api/groups", groupRoutes)
+
 app.use(errormiddleware)
 
 app.listen(5001,()=>{
